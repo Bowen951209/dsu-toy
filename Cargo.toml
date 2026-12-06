@@ -1,0 +1,24 @@
+[package]
+name = "dsu_toy"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+debug_camera = [
+    "bevy/bevy_camera_controller",
+    "bevy/free_camera",
+]
+
+[dependencies]
+pad-motion = "0.1.6"
+bevy = {
+    version = "0.20.1",
+    default-features = false,
+    features = [
+        "3d",
+        "bevy_dev_tools",
+        "render_dev_tools",
+    ],
+}
+bevy_egui = "0.43.1"
+fusion-ahrs = "1.0.1"
