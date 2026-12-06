@@ -5,7 +5,6 @@ pub mod dsu;
 #[cfg(feature = "debug_camera")]
 use bevy::camera_controller::free_camera::{FreeCamera, FreeCameraPlugin};
 
-use bevy::color::palettes::css::GRAY;
 use bevy::dev_tools::infinite_grid::{InfiniteGrid, InfiniteGridPlugin, InfiniteGridSettings};
 use bevy::prelude::*;
 use bevy_egui::prelude::*;
@@ -30,20 +29,14 @@ pub struct GamepadModel;
 #[derive(Component)]
 pub struct MainCamera;
 
-fn setup_scene(
-    mut commands: Commands,
-    mut meshes: ResMut<Assets<Mesh>>,
-    mut materials: ResMut<Assets<StandardMaterial>>,
-) {
+fn setup_scene(mut commands: Commands, asset_server: Res<AssetServer>) {
     // gamepad model
-    let cuboid = meshes.add(Cuboid::from_size(vec3(1.0, 0.05, 0.5)));
-    let material = materials.add(StandardMaterial::from_color(GRAY));
-    let position = Vec3::ZERO;
     commands.spawn((
+        WorldAssetRoot(
+            asset_server.load(GltfAssetLabel::Scene(0).from_asset("models/dualshock.glb")),
+        ),
         GamepadModel,
-        Mesh3d(cuboid),
-        MeshMaterial3d(material),
-        Transform::from_translation(position),
+        Transform::default(),
     ));
 
     // light
@@ -59,7 +52,7 @@ fn setup_scene(
     commands.spawn((
         MainCamera,
         Camera3d::default(),
-        Transform::from_xyz(1.0, 1.0, 1.0).looking_at(Vec3::ZERO, Dir3::Y),
+        Transform::from_xyz(30.0, 30.0, 37.0).looking_at(Vec3::ZERO, Dir3::Y),
         #[cfg(feature = "debug_camera")]
         FreeCamera::default(),
     ));

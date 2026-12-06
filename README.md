@@ -11,5 +11,13 @@
   a physical gamepad or mobile device. You can simulate gamepad inputs directly
   through the app's interface.
 
+
+## Credits
+
+3D model `assets/models/dualshock.glb` based on [shaielwolf's DualShock 4
+PlayStation Controller][3], licensed under CC BY 4.0. (To reduce file size, I
+decimated faces and removed textures in Blender.)
+
 [1]: https://v1993.github.io/cemuhook-protocol/
 [2]: https://cemuhook.sshnuke.net/padudpserver.html
+[3]: https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9
